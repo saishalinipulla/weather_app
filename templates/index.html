@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Station — Live Weather Monitoring</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+  <div class="sky" id="sky">
+    <div class="sky-noise"></div>
+    <header class="topbar">
+      <div class="wordmark">
+        <span class="wordmark-dot"></span>
+        STATION
+      </div>
+      <div class="status-pill" id="connStatus">
+        <span class="status-dot"></span>
+        <span id="connStatusText">not connected</span>
+      </div>
+    </header>
+
+    <div class="hero" id="hero">
+      <div class="hero-left">
+        <p class="hero-eyebrow" id="placeLabel">Waiting for location…</p>
+        <h1 class="hero-temp"><span id="temp">—</span><span class="hero-unit">°C</span></h1>
+        <p class="hero-condition" id="condition">Grant location access to begin monitoring</p>
+        <p class="hero-feels">Feels like <span id="feelsLike">—</span></p>
+      </div>
+      <div class="hero-right">
+        <button class="enable-btn" id="enableBtn">Enable location &amp; alerts</button>
+        <p class="hero-hint">Readings refresh automatically every 45s.</p>
+        <p class="hero-coords" id="coords"></p>
+      </div>
+    </div>
+  </div>
+
+  <main class="deck">
+
+    <section class="readouts" aria-label="Current instrument readings">
+      <div class="gauge">
+        <span class="gauge-label">Humidity</span>
+        <span class="gauge-value"><span id="humidity">—</span><small>%</small></span>
+      </div>
+      <div class="gauge">
+        <span class="gauge-label">Wind</span>
+        <span class="gauge-value"><span id="wind">—</span><small>km/h</small></span>
+      </div>
+      <div class="gauge">
+        <span class="gauge-label">Gusts</span>
+        <span class="gauge-value"><span id="gusts">—</span><small>km/h</small></span>
+      </div>
+      <div class="gauge">
+        <span class="gauge-label">Pressure</span>
+        <span class="gauge-value"><span id="pressure">—</span><small>hPa</small></span>
+      </div>
+      <div class="gauge">
+        <span class="gauge-label">UV index</span>
+        <span class="gauge-value"><span id="uv">—</span><small></small></span>
+      </div>
+      <div class="gauge">
+        <span class="gauge-label">Precip. chance</span>
+        <span class="gauge-value"><span id="precipProb">—</span><small>%</small></span>
+      </div>
+    </section>
+
+    <section class="log-panel" aria-label="Alert log">
+      <div class="log-header">
+        <h2>Station log</h2>
+        <span class="log-sub" id="lastUpdated">no readings yet</span>
+      </div>
+      <ol class="log-list" id="logList">
+        <li class="log-empty" id="logEmpty">Alerts and updates will appear here once monitoring starts.</li>
+      </ol>
+    </section>
+
+  </main>
+
+  <div class="toast-stack" id="toastStack" aria-live="polite"></div>
+
+  <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
